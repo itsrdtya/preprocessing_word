@@ -61,6 +61,23 @@ analyzeBtn.addEventListener("click", async () => {
     }
     document.getElementById("originalText").textContent = data.original_text ?? text;
     document.getElementById("cleanText").textContent = data.clean_text || "(Tidak ada token tersisa setelah preprocessing)";
+
+    const abusiveSection = document.getElementById("abusiveSection");
+    const abusiveTerms = document.getElementById("abusiveTerms");
+    const terms = Array.isArray(data.detected_abusive_terms) ? data.detected_abusive_terms : [];
+    abusiveSection.classList.remove("hidden");
+    if (terms.length > 0) {
+      abusiveTerms.textContent = [...new Set(terms)].join(", ");
+      abusiveSection.classList.add("has-abusive");
+    } else {
+      abusiveTerms.textContent = "Tidak ditemukan kata abusive dari kamus.";
+      abusiveSection.classList.remove("has-abusive");
+    }
+
+    const modelPrediction = document.getElementById("modelPrediction");
+    if (modelPrediction) {
+      modelPrediction.textContent = categoryInfo[data.model_prediction]?.[0] || data.model_prediction || "—";
+    }
     resultSection.classList.remove("hidden");
     resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } catch (error) {
