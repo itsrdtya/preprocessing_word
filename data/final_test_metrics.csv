@@ -1,0 +1,2 @@
+feature,model,accuracy,precision_macro,recall_macro,f1_macro,validation_f1_macro
+binary_bow_plus_dict,LogisticRegression,0.8090117767537123,0.7761689345619079,0.7874546474884895,0.781124927290464,0.780448132238466

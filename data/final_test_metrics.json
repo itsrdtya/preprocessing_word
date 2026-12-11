@@ -1,0 +1,9 @@
+{
+  "feature": "binary_bow_plus_dict",
+  "model": "LogisticRegression",
+  "accuracy": 0.8090117767537123,
+  "precision_macro": 0.7761689345619079,
+  "recall_macro": 0.7874546474884895,
+  "f1_macro": 0.781124927290464,
+  "validation_f1_macro": 0.780448132238466
+}
